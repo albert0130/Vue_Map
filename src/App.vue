@@ -27,7 +27,7 @@
     <main class="w-full flex-1 px-4 sm:px-6 lg:px-8 py-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left: Filters + Map -->
-        <section class="lg:col-span-7 space-y-3">
+        <section class="lg:col-span-6 space-y-3">
           <div class="flex flex-wrap items-center gap-3">
             <!-- County -->
             <div class="relative">
@@ -90,14 +90,34 @@
         </section>
 
         <!-- Right: Results -->
-        <section class="lg:col-span-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="text-sm text-slate-600">Showing {{ filtered.length }} properties</div>
+        <section class="lg:col-span-6 space-y-3">
+          <!-- Right panel header: two rows -->
+          <div class="space-y-3">
+            <!-- Row 1: Showing ... | View toggle List/Tile -->
+            <div class="flex items-center justify-between">
+              <div class="text-sm text-slate-600">Showing {{ filtered.length }} properties</div>
             <div class="flex items-center gap-3 text-sm">
-              <span class="text-slate-500">View</span>
-              <button @click="viewAsList = !viewAsList" :class="['px-3 py-1 rounded-full border', viewAsList ? 'bg-sky-600 text-white border-sky-600' : '']">List</button>
-              <a href="#" class="text-sky-700 hover:underline">Save Search</a>
-              <button class="px-3 py-1.5 rounded-full bg-[#d24a2b] text-white font-medium">Export List</button>
+                <span class="text-slate-500">View</span>
+                <button @click="viewAsList = !viewAsList" :aria-pressed="viewAsList" class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors" :class="viewAsList ? 'bg-sky-500' : 'bg-slate-300'">
+                  <span class="inline-block h-4 w-4 transform rounded-full bg-white transition" :class="viewAsList ? 'translate-x-4' : 'translate-x-1'"></span>
+                </button>
+              <button @click="viewAsList=false" :class="['font-medium', !viewAsList ? 'link-blue' : 'text-slate-600']">List</button>
+              <button @click="viewAsList=true" :class="['font-medium', viewAsList ? 'link-blue' : 'text-slate-600']">Tile</button>
+              </div>
+            </div>
+
+            <!-- Row 2: filter chips + Save/Export -->
+            <div class="flex items-center justify-between">
+              <div class="control-row text-sm">
+                <button class="panel-chip">Beds & Baths <span>▾</span></button>
+                <button class="panel-chip">Value & Debt <span>▾</span></button>
+                <button class="panel-chip">More <span>▾</span></button>
+                <button class="panel-chip">Filter <span>▾</span></button>
+              </div>
+              <div class="flex items-center gap-4">
+                <button class="brand-blue border-b-2 leading-none pb-[2px]" style="border-color:#2e6383">Save Search</button>
+                <button class="px-4 py-2 rounded-full accent-orange-bg text-white text-sm font-medium shadow-sm">Export List</button>
+              </div>
             </div>
           </div>
 
@@ -112,18 +132,45 @@
             </div>
           </div>
 
-          <div v-if="!loading && !viewAsList" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <article v-for="p in paged" :key="p.id" class="rounded-xl border overflow-hidden shadow-sm">
-              <img :src="p.image" class="h-40 w-full object-cover" />
-              <div class="p-3 space-y-2">
-                <div class="inline-block bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded-full">{{ p.county }}</div>
-                <h3 class="font-semibold leading-snug">{{ p.address }}</h3>
-                <div class="grid grid-cols-4 gap-2 text-center text-sm">
-                  <div><div class="text-slate-500">Beds</div><div class="font-semibold">{{ p.beds }}</div></div>
-                  <div><div class="text-slate-500">Baths</div><div class="font-semibold">{{ p.baths }}</div></div>
-                  <div><div class="text-slate-500">Sq. Ft.</div><div class="font-semibold">{{ p.sqft }}</div></div>
-                  <div><div class="text-slate-500">Built</div><div class="font-semibold">{{ p.year }}</div></div>
+          <div v-if="!loading && !viewAsList" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            <article v-for="p in paged" :key="p.id" class="tile-card card bg-white rounded-md overflow-hidden">
+              <div class="top-card-sec">
+                <div class="img-wrapper">
+                  <img :src="p.image" class="card-img-top img-fluid" alt="image" />
                 </div>
+                <div class="top-contents">
+                  <div class="label-btn">
+                    <span class="inline-block btn-sm" style="background:#ffffff;color:#2e6383;border-radius:10px;padding:4px 8px;">{{ p.county }}</span>
+                  </div>
+                  <div class="like-btn-wrap">
+                    <button @click="toggleFavorite(p)" class="like-btn" :class="{ 'favorited': p.favorite }" :title="p.favorite ? 'Remove from favorites' : 'Add to favorites'" aria-label="favorite">
+                      <i class="far fa-heart"></i>
+                      <i class="fas fa-heart"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <p class="card-text address">{{ p.address }}</p>
+                <div class="value-cards">
+                  <div class="value-card after-repair-val dark-box flex flex-col">
+                    <span>After Repair Value</span>
+                    <span class="value">{{ formatMoney(p.value) }}</span>
+                  </div>
+                  <div class="vr-divider"></div>
+                  <div class="value-card fcl-amt light-box flex flex-col">
+                    <span>Foreclosure Amt</span>
+                    <span class="value">$–</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer p-0 card-ft-info">
+                <ul class="info-lists ps-0 m-0">
+                  <li class="info-list"><span>Beds</span><span>{{ p.beds }}</span></li>
+                  <li class="info-list"><span>Baths</span><span>{{ p.baths }}</span></li>
+                  <li class="info-list"><span>Sq. Ft.</span><span>{{ p.sqft }}</span></li>
+                  <li class="info-list"><span>Built</span><span>{{ p.year }}</span></li>
+                </ul>
               </div>
             </article>
           </div>
@@ -221,6 +268,10 @@ function onMonthChange() {
 function formatMoney(v?: number) {
   if (v == null) return '$–';
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
+}
+
+function toggleFavorite(p: P) {
+  p.favorite = !p.favorite;
 }
 
 const filtered = computed(() => {
