@@ -2,7 +2,7 @@
   <div class="min-h-screen flex flex-col bg-white text-slate-800 font-ui">
     <!-- Header -->
     <header class="border-b bg-white/90 backdrop-blur sticky top-0 z-40">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="w-full px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-[68px]">
           <div class="flex items-center gap-6">
             <img src="/logo.png" alt="Georgia Foreclosure" class="h-8 w-auto" />
@@ -24,7 +24,7 @@
     </header>
 
     <!-- Body -->
-    <main class="max-w-7xl mx-auto w-full flex-1 px-4 sm:px-6 lg:px-8 py-4">
+    <main class="w-full flex-1 px-4 sm:px-6 lg:px-8 py-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left: Filters + Map -->
         <section class="lg:col-span-7 space-y-3">
@@ -161,7 +161,7 @@
 
     <!-- Footer -->
     <footer class="mt-8 border-t">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between text-sm text-slate-600">
+      <div class="w-full px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between text-sm text-slate-600">
         <div>© 2025 GeorgiaForeclosure. All rights reserved.</div>
         <div class="flex items-center gap-4">
           <a href="#" class="hover:underline">Privacy Policy</a>
