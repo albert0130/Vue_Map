@@ -2,11 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
-.font-ui { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+.font-ui { font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; font-size:14px; }
 .map-container { height: 72vh; }
 .marker-pill { background:#1672a6; color:#fff; border-radius:9999px; padding:4px 10px; font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,.25); border:2px solid #fff; }
+.brand-deep { color:#032f3c; }
+.brand-blue { color:#2e6383; }
+.brand-blue-bg { background:#2e6383; }
+.link-blue { color:#2392e0; }
+.accent-orange-bg { background:#c53c20; }
 .skeleton { position:relative; overflow:hidden; background:#e5e7eb; }
 .skeleton:after { content:""; position:absolute; inset:0; transform:translateX(-100%); background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent); animation:shimmer 1.4s infinite; }
 @keyframes shimmer { 100% { transform:translateX(100%); } }
+
+/* Pixel-match helpers */
+.panel-chip { @apply px-4 py-2 rounded-full border bg-white shadow-sm text-sm flex items-center gap-2; }
+.control-row { @apply flex items-center gap-3; }
+.card-badge { @apply inline-block bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded-full; }
+.value-row { @apply grid grid-cols-2 gap-3; }
+.value-box { @apply rounded text-center py-2 font-semibold; }
+.value-arv { background:#2e6383; color:#fff; }
+.value-fore { background:rgba(0,0,0,0.09); color:#2e6383; }
+.stat-row { @apply grid grid-cols-4 gap-2 text-center text-sm; }
+.stat-label { @apply text-slate-500; }
+
+/* Origin tile-card pixel styles */
+.tile-card { border:0; box-shadow:rgba(0,0,0,0.3) 0 2px 4px 0; transition:all .2s ease; }
+.tile-card .top-card-sec { position:relative; }
+.tile-card .top-card-sec .img-wrapper { overflow:hidden; height:200px; }
+.tile-card .top-card-sec .img-wrapper img { height:100%; width:100%; object-fit:cover; }
+.tile-card .top-card-sec .top-contents .label-btn { position:absolute; top:10px; left:10px; border-radius:10px; z-index:1; }
+.tile-card .top-card-sec .top-contents .like-btn-wrap { position:absolute; right:5px; top:2px; z-index:1; }
+.tile-card .like-btn { background:transparent; border:none; border-radius:50%; width:44px; height:44px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; position:relative; }
+.tile-card .like-btn i { color:white; font-size:20px; }
+.tile-card .like-btn i.fas { display:none; }
+.tile-card .like-btn:hover { transform:scale(1.1); }
+.tile-card .like-btn:hover i.far { display:none !important; }
+.tile-card .like-btn:hover i.fas { display:inline-block !important; color:#e74c3c; }
+.tile-card .like-btn.favorited i.far { display:none !important; }
+.tile-card .like-btn.favorited i.fas { display:inline-block !important; color:#e74c3c; }
+.tile-card .card-body { padding:.5rem; padding-bottom:0; display:flex; flex-direction:column; justify-content:space-between; }
+.tile-card .address { color:#2e6383; font-weight:600; font-size:15px; text-transform:capitalize; letter-spacing:-0.001em; }
+.tile-card .value-cards { display:flex; justify-content:space-between; margin-bottom:1rem; gap:10px; }
+.tile-card .value-card { position:relative; flex:1; text-align:center; min-height:100%; font-weight:600; border-radius:4px; padding:.25rem; }
+.tile-card .value-card span { font-size:13px; letter-spacing:-0.035em; }
+.tile-card .value-card .value { font-size:1.25rem; font-weight:700; }
+.tile-card .value-card.dark-box { color:#fff; background-color:#2e6383; }
+.tile-card .value-card.light-box { background-color:rgba(0,0,0,0.09); color:#2e6383; }
+.vr-divider { height:auto; width:3px; background-color:rgba(0,0,0,0.055); border-radius:10px; }
+.card-ft-info .info-lists { display:flex; gap:0; border-top:1px solid #ccc; }
+.card-ft-info .info-lists .info-list { background:rgba(0,0,0,0.05); padding:5px; border-radius:0; flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center; }
+.card-ft-info .info-lists .info-list:not(:last-child) { border-right:1px solid #ccc; }
 
 
