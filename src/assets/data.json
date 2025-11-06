@@ -1,0 +1,12 @@
+{
+  "properties": [
+    {"id":1,"address":"359 West Sandtown Road Southwest","city":"Marietta","zip":"30064","county":"Cobb","month":"2025-01","value":293200,"beds":2,"baths":1.5,"sqft":10000,"year":1974,"image":"https://picsum.photos/seed/359/800/300","lat":33.9416,"lng":-84.5927,"favorite":true},
+    {"id":2,"address":"4747 Nelda Drive","city":"Austell","zip":"30106","county":"Cobb","month":"2025-01","value":285600,"beds":3,"baths":3,"sqft":11000,"year":1967,"image":"https://picsum.photos/seed/4747/800/300","lat":33.8301,"lng":-84.64,"favorite":false},
+    {"id":3,"address":"3717 Birchbriar Court","city":"Decatur","zip":"30034","county":"DeKalb","month":"2025-01","value":300700,"beds":4,"baths":3,"sqft":13068,"year":1973,"image":"https://picsum.photos/seed/3717/800/300","lat":33.6994,"lng":-84.2115,"favorite":false},
+    {"id":4,"address":"4899 Redan Road","city":"Stone Mountain","zip":"30088","county":"DeKalb","month":"2025-01","value":366500,"beds":4,"baths":3,"sqft":17424,"year":2003,"image":"https://picsum.photos/seed/4899/800/300","lat":33.7685,"lng":-84.1803,"favorite":true},
+    {"id":5,"address":"1968 Ethel Lane","city":"Decatur","zip":"30032","county":"DeKalb","month":"2025-01","value":222100,"beds":3,"baths":1,"sqft":13068,"year":1952,"image":"https://picsum.photos/seed/1968/800/300","lat":33.7442,"lng":-84.2755,"favorite":false},
+    {"id":6,"address":"5740 Quail Mountain Trail","city":"Gainesville","zip":"30506","county":"Forsyth","month":"2025-01","value":271200,"beds":3,"baths":2,"sqft":14374,"year":1995,"image":"https://picsum.photos/seed/5740/800/300","lat":34.2827,"lng":-84.037,"favorite":false}
+  ]
+}
+
+
